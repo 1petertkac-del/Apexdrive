@@ -27,12 +27,28 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--accent);color:#111;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.navlinks{gap:16px}.car-grid,.catalog-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.hero{min-height:680px}.hero-bg{background-position:60% center}}
 @media(max-width:650px){.wrap{width:min(100% - 32px,var(--max))}header{height:68px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px;background:#0c1015;border-bottom:1px solid var(--line);flex-direction:column;gap:18px}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{height:760px;min-height:680px;align-items:end;padding-bottom:70px}.hero-bg{background:linear-gradient(90deg,rgba(5,7,9,.88),rgba(5,7,9,.38)),linear-gradient(0deg,#090b0e 0%,transparent 55%),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85') 58% center/cover}.hero-content{padding-top:100px}h1{letter-spacing:-3px;font-size:60px}.hero-stats{gap:22px;margin-top:40px}.stat strong{font-size:21px}.scroll{display:none}section{padding:72px 0}.section-top{display:block}.section-top p{margin-top:15px}.car-grid,.catalog-grid{grid-template-columns:1fr}.car-img{height:230px}.catalog-grid .car-img{height:220px}.banner{padding-bottom:72px}.banner-inner{padding:32px 24px;min-height:360px}.about-grid{grid-template-columns:1fr}.about-photo{height:290px;order:2}.about-copy{order:1}.footer-row{align-items:flex-start;flex-direction:column}.modal-box img{height:190px}}
+
+/* APEXDRIVE browser driving game */
+#drive{background:#090d11;padding-top:88px}
+.drive-shell{background:linear-gradient(145deg,#141c23,#080b0f);border:1px solid #2a3741;border-radius:22px;padding:18px;overflow:hidden}
+.drive-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.drive-head h3{margin:0;font-size:23px}.drive-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.drive-hud{display:flex;gap:10px}.drive-stat{background:#080d11;border:1px solid #29343d;border-radius:12px;padding:8px 13px;min-width:82px}.drive-stat strong{display:block;color:var(--accent);font-size:20px;line-height:1.2}.drive-stat span{font-size:9px;color:#aab4bc;text-transform:uppercase;letter-spacing:1px}
+#driveCanvas{width:100%;height:480px;display:block;border-radius:14px;background:#17231b;touch-action:none}
+.drive-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.drive-help{font-size:11px;color:#aeb8c0}.drive-help b{color:#f4f6f8}
+.drive-buttons{display:flex;gap:8px;align-items:center}
+.drive-btn{border:1px solid #3a4650;background:#1a232b;color:#f5f7f8;border-radius:12px;padding:12px 16px;font-weight:850;min-width:54px;user-select:none;touch-action:none}
+.drive-btn:active,.drive-btn.pressed{background:var(--accent);color:#10130a;border-color:var(--accent)}
+.drive-btn.start{background:var(--accent);color:#10130a;border-color:var(--accent)}
+@media(max-width:650px){#driveCanvas{height:360px}.drive-shell{padding:12px}.drive-help{width:100%}.drive-controls{gap:10px}.drive-btn{padding:12px 13px;min-width:48px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home">APEX<span>DRIVE</span></a>
-<nav class="navlinks" id="navlinks"><a href="#home">Domov</a><a href="#featured">Výber áut</a><a href="#catalog">Katalóg</a><a href="#about">O nás</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#home">Domov</a><a href="#featured">Výber áut</a><a href="#catalog">Katalóg</a><a href="#drive">Jazdiť</a><a href="#about">O nás</a></nav>
 <div class="navright"><a class="nav-cta" href="#catalog">OBJAVIŤ AUTÁ ↗</a><button class="menu-btn" id="menuBtn" aria-label="Otvoriť menu">☰</button></div>
 </div></header>
 <main>
@@ -57,6 +73,19 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 <div class="banner"><div class="wrap"><div class="banner-inner"><div><div class="kicker">More than machines</div><h2>Každá cesta má<br>svoj <span style="color:var(--accent)">príbeh.</span></h2><p>Objav dizajn, technológie a emócie, ktoré menia obyčajnú jazdu na nezabudnuteľný zážitok.</p><a class="btn btn-primary" href="#featured">Objav výber ↗</a></div></div></div></div>
 
 <section id="about"><div class="wrap about-grid"><div class="about-photo"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85" alt="Detail športového automobilu" loading="lazy"></div><div class="about-copy"><div class="kicker">Our philosophy / 03</div><h2>Pre tých, ktorí cítia <span style="color:var(--accent)">rozdiel.</span></h2><p>APEXDRIVE je miesto pre všetkých, ktorých fascinuje automobilový svet. Spájame ikonický dizajn, technické parametre a vášeň pre výnimočné stroje.</p><p>Toto je tvoj priestor na objavovanie superšportov – od precízneho nemeckého inžinierstva až po taliansky temperament.</p><div class="values"><div class="value"><strong>01</strong><span>Precízny dizajn</span></div><div class="value"><strong>02</strong><spanČ>Čistý výkon</span></div><div class="value"><strong>03</strong><span>Automobilová vášeň</span></div><div class="value"><strong>∞</strong><span>Chuť objavovať</span></div></div></div></div></section>
+
+<section id="drive"><div class="wrap">
+<div class="section-top"><div><div class="kicker">APEXDRIVE simulator / 04</div><h2>Sadni za volant.<br><span style="color:var(--accent)">Jazdi.</span></h2></div><p>Vyskúšaj si jednoduchý 3D jazdný okruh priamo v prehliadači. Vyber si smer, pridaj plyn a prejdi trať.</p></div>
+<div class="drive-shell">
+ <div class="drive-head"><div><h3>Track Experience</h3><p>3D voľná jazda · virtuálny okruh</p></div>
+  <div class="drive-hud"><div class="drive-stat"><strong id="driveSpeed">0</strong><span>km/h</span></div><div class="drive-stat"><strong id="driveGear">N</strong><span>prevod</span></div><div class="drive-stat"><strong id="driveTime">00:00</strong><span>čas jazdy</span></div></div>
+ </div>
+ <div id="driveStage" style="position:relative"><canvas id="driveCanvas" aria-label="3D automobilová hra"></canvas><div id="driveLoading" style="position:absolute;inset:0;display:grid;place-items:center;color:#e8f2d0;font-weight:800;text-align:center;padding:20px">Načítavam 3D okruh…</div></div>
+ <div class="drive-controls"><div class="drive-help"><b>PC:</b> W / ↑ plyn · S / ↓ brzda · A,D / ←,→ zatáčanie · medzerník ručná brzda<br><b>Mobil:</b> podrž tlačidlá na ovládanie auta.</div>
+  <div class="drive-buttons"><button class="drive-btn" data-drive="left" aria-label="Zatočiť doľava">◀</button><button class="drive-btn" data-drive="brake">BRZDA</button><button class="drive-btn" data-drive="right" aria-label="Zatočiť doprava">▶</button><button class="drive-btn start" data-drive="gas">PLYN</button><button class="drive-btn" id="driveReset">↻</button></div>
+ </div>
+</div></div></section>
+
 </main>
 <footer><div class="wrap footer-row"><a class="footer-brand" href="#home">APEX<span>DRIVE</span></a><span>© 2026 APEXDRIVE. Neoficiálny fanúšikovský koncept.</span><a href="#home">SPÄŤ NAHOR ↑</a></div></footer>
 
@@ -90,4 +119,95 @@ let toastTimer;function showToast(t){const el=document.getElementById('toast');e
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
 renderFeatured();renderCatalog();
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(() => {
+ const canvas=document.getElementById('driveCanvas');
+ const loading=document.getElementById('driveLoading');
+ const speedEl=document.getElementById('driveSpeed');
+ const gearEl=document.getElementById('driveGear');
+ const timeEl=document.getElementById('driveTime');
+ if(!canvas) return;
+ let renderer,scene,camera,car,body,velocity=0,steer=0,heading=0,elapsed=0,last=performance.now();
+ const keys={gas:false,brake:false,left:false,right:false,hand:false};
+ const clock=new THREE.Clock();
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+ }catch(e){loading.textContent='Tvoje zariadenie nepodporuje potrebné 3D zobrazenie.';return;}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x9db7c2);scene.fog=new THREE.Fog(0x9db7c2,100,230);
+ camera=new THREE.PerspectiveCamera(62,canvas.clientWidth/canvas.clientHeight,.1,500);
+ scene.add(new THREE.HemisphereLight(0xdcecff,0x40502d,2.1));
+ const sun=new THREE.DirectionalLight(0xfff0d7,2.4);sun.position.set(-45,70,30);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x42633d,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+ // Oval asphalt track
+ const trackShape=new THREE.Shape();trackShape.absellipse(0,0,43,29,0,Math.PI*2,false,0);
+ const hole=new THREE.Path();hole.absellipse(0,0,32,18,0,Math.PI*2,true,0);trackShape.holes.push(hole);
+ const trackGeo=new THREE.ShapeGeometry(trackShape,96);trackGeo.rotateX(-Math.PI/2);
+ const road=new THREE.Mesh(trackGeo,new THREE.MeshStandardMaterial({color:0x30363b,roughness:.92}));road.position.y=.015;road.receiveShadow=true;scene.add(road);
+ function ellipseLine(rx,rz,color,y){const pts=[];for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rx,y,Math.sin(a)*rz));}const g=new THREE.BufferGeometry().setFromPoints(pts);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color}))); }
+ ellipseLine(43,29,0xd7d9d3,.035);ellipseLine(32,18,0xd7d9d3,.035);ellipseLine(37.5,23.5,0xe6e1c5,.04);
+ // Dashed center line
+ for(let i=0;i<100;i+=2){const a=i/100*Math.PI*2,b=(i+1)/100*Math.PI*2;const pts=[new THREE.Vector3(Math.cos(a)*37.5,.045,Math.sin(a)*23.5),new THREE.Vector3(Math.cos(b)*37.5,.045,Math.sin(b)*23.5)];scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xe9e9dc}))); }
+ // Start/finish stripe
+ const start=new THREE.Mesh(new THREE.PlaneGeometry(1.4,11),new THREE.MeshBasicMaterial({color:0xf1f1e8,side:THREE.DoubleSide}));start.rotation.x=-Math.PI/2;start.position.set(0,.06,23.5);scene.add(start);
+ // trees and trackside scenery
+ const trunkMat=new THREE.MeshStandardMaterial({color:0x59402a}),leafMat=new THREE.MeshStandardMaterial({color:0x244b2c});
+ for(let i=0;i<95;i++){const a=i/95*Math.PI*2;const x=Math.cos(a)* (52+Math.sin(i*8)*3),z=Math.sin(a)*(38+Math.cos(i*5)*3);const h=2.2+(i%4)*.35;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,h,7),trunkMat);trunk.position.set(x,h/2,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5,h*1.1,7),leafMat);crown.position.set(x,h+1,z);crown.castShadow=true;scene.add(crown);}
+ // Car group, front points toward local -Z
+ car=new THREE.Group();scene.add(car);
+ const paint=new THREE.MeshStandardMaterial({color:0xd9ff43,metalness:.65,roughness:.27});
+ const dark=new THREE.MeshStandardMaterial({color:0x101820,metalness:.35,roughness:.25});
+ const glass=new THREE.MeshStandardMaterial({color:0x172b3b,metalness:.4,roughness:.15});
+ body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.62,4.1),paint);body.position.y=.78;body.castShadow=true;car.add(body);
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(1.85,.22,1.25),paint);hood.position.set(0,1.08,-1.25);car.add(hood);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.72,1.8),glass);cabin.position.set(0,1.38,.05);cabin.castShadow=true;car.add(cabin);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.45,.12,1.2),dark);roof.position.set(0,1.78,.05);car.add(roof);
+ const wheelGeo=new THREE.CylinderGeometry(.43,.43,.28,18);wheelGeo.rotateZ(Math.PI/2);
+ const wheels=[];
+ for(const x of [-1.03,1.03])for(const z of [-1.28,1.28]){const w=new THREE.Mesh(wheelGeo,new THREE.MeshStandardMaterial({color:0x111315,roughness:.9}));w.position.set(x,.48,z);w.castShadow=true;car.add(w);wheels.push(w);}
+ for(const x of [-.68,.68]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.08),new THREE.MeshBasicMaterial({color:0xfff4cf}));lamp.position.set(x,.86,-2.08);car.add(lamp);}
+ car.position.set(0,0,23.5);
+ const cameraOffset=new THREE.Vector3(0,7.2,12.5);
+ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(canvas);resize();
+ function setControl(k,v){keys[k]=v;}
+ document.querySelectorAll('[data-drive]').forEach(btn=>{const k=btn.dataset.drive;const down=e=>{e.preventDefault();setControl(k,true);btn.classList.add('pressed');};const up=e=>{e.preventDefault();setControl(k,false);btn.classList.remove('pressed');};btn.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,up));});
+ const map={'ArrowUp':'gas','KeyW':'gas','ArrowDown':'brake','KeyS':'brake','ArrowLeft':'left','KeyA':'left','ArrowRight':'right','KeyD':'right','Space':'hand'};
+ addEventListener('keydown',e=>{if(map[e.code]){e.preventDefault();setControl(map[e.code],true);}});addEventListener('keyup',e=>{if(map[e.code]){e.preventDefault();setControl(map[e.code],false);}});
+ document.getElementById('driveReset').addEventListener('click',()=>{velocity=0;heading=0;steer=0;elapsed=0;car.position.set(0,0,23.5);car.rotation.y=0;});
+ function animate(now){
+  requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+  if(keys.gas)velocity=Math.min(velocity+22*dt,58);else velocity=Math.max(0,velocity-5*dt);
+  if(keys.brake)velocity=Math.max(0,velocity-38*dt);
+  if(keys.hand)velocity=Math.max(0,velocity-24*dt);
+  const steerInput=(keys.left?1:0)-(keys.right?1:0);
+  steer=THREE.MathUtils.damp(steer,steerInput,7,dt);
+  const turnRate=steer*(.35+Math.min(velocity/35,1)*1.5);
+  heading+=turnRate*dt*(velocity/58);
+  car.position.x+=Math.sin(heading)*velocity*dt*.48;
+  car.position.z-=Math.cos(heading)*velocity*dt*.48;
+  car.rotation.y=heading;
+  wheels.forEach(w=>w.rotation.x-=velocity*dt*.12);
+  if(velocity>1)elapsed+=dt;
+  const target=car.position.clone().add(new THREE.Vector3(0,2,0));
+  const offset=cameraOffset.clone().applyAxisAngle(new THREE.Vector3(0,1,0),heading);
+  camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));
+  camera.lookAt(target);
+  speedEl.textContent=Math.round(velocity*3.6);
+  gearEl.textContent=velocity<1?'N':String(Math.min(6,Math.max(1,Math.ceil(velocity/10))));
+  const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(Math.floor(elapsed%60)).padStart(2,'0');timeEl.textContent=mm+':'+ss;
+  renderer.render(scene,camera);
+ }
+ loading.style.display='none';requestAnimationFrame(animate);
+})();
+</script>
+
 </body></html>
